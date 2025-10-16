@@ -14,8 +14,11 @@ const EmailTable: React.FC = () => {
         {emailsData.map((email, index) => (
           <tr key={index}>
             <td className='border p-2 w-1/5'>{email.sender}</td>
-            <td className='border p-2 w-1/5 overflow-hidden '>
-              <div className='w-10'>{email.recipients}</div>
+            <td
+              className='border p-2 w-1/5'
+              title={email.recipients}
+            >
+                <div className='w-40 md:w-50 lg:w-80 xl:w-90 overflow-hidden whitespace-nowrap text-ellipsis'>{email.recipients}</div>
             </td>
             <td className='border p-2 w-3/5'>{email.message}</td>
           </tr>
